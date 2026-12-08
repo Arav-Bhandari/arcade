@@ -413,14 +413,14 @@ def has_line_of_sight(
     distance = get_distance(observer[0], observer[1], target[0], target[1])
     if distance == 0:
         return True
+    if distance > max_distance:
+        return False
 
     steps = int(distance // check_resolution)
     for step in range(steps + 1):
         step_distance = step * check_resolution
         u = step_distance / distance
         midpoint = lerp_2d(observer, target, u)
-        if step_distance > max_distance:
-            return False
         sprite_list = get_sprites_at_point(midpoint, walls)
         if len(sprite_list) > 0:
             return False

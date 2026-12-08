@@ -47,3 +47,12 @@ def test_line_of_sight(window):
 
     result = arcade.has_line_of_sight(player.position, enemy.position, wall_list)
     assert result
+
+
+def test_line_of_sight_target_beyond_max_distance(window):
+    wall_list = arcade.SpriteList(use_spatial_hash=True)
+
+    assert not arcade.has_line_of_sight((0, 0), (11, 0), wall_list, max_distance=10)
+    assert not arcade.has_line_of_sight(
+        (0, 0), (90, 0), wall_list, max_distance=60, check_resolution=100
+    )
