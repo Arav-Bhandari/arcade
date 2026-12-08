@@ -93,7 +93,9 @@ class HexTile:
 
     def __eq__(self, other: object) -> bool:
         """Check if two hexagons are equal."""
-        result = self.q == other.q and self.r == other.r and self.s == other.s  # type: ignore[attr-defined]
+        if not isinstance(other, HexTile):
+            return NotImplemented
+        result = self.q == other.q and self.r == other.r and self.s == other.s
         assert isinstance(result, bool)
         return result
 

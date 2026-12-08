@@ -1,3 +1,4 @@
+import pytest
 from pyglet.math import Vec2
 
 from arcade.hexagon import (
@@ -27,6 +28,11 @@ def test_hex_equality():
     assert HexTile(3, 4, -7) != HexTile(3, 3, -6)
     assert HexTile(3, 4, -7) != HexTile(0, 0, 0)
     assert HexTile(3, 4, -7) != HexTile(4, -7, 3)
+
+
+@pytest.mark.parametrize("other", [None, (3, 4, -7), "hex"], ids=["none", "tuple", "str"])
+def test_hex_not_equal_to_other_types(other):
+    assert HexTile(3, 4, -7) != other
 
 
 def test_hex_pixel_roundtrip():
